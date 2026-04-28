@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokeApp Flask</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>&#x26A1; PokeApp</h1>
+    <p class="subtitle">Busca cualquier Pokémon y conoce sus características</p>
+  </header>
+
+  <main>
+    <form method="POST">
+      <div class="search-box">
+        <input type="text" name="pokemon_name" placeholder="Ej. Pikachu, Charizard..." required>
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+
+    {% if pokemon %}
+      {% if pokemon == 'no encontrado' %}
+        <p class="error">&#x274C; Pokémon no encontrado. Verifica el nombre e intenta de nuevo.</p>
+      {% else %}
+        <div class="card">
+
+          <div class="card-header">
+            <span class="pokedex-id">#{{ '%03d' % pokemon.id }}</span>
+            <h2>{{ pokemon.name.capitalize() }}</h2>
+            <div class="types">
+              {% for tipo in pokemon.types %}
+                <span class="type {{ tipo }}">{{ tipo }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">&#x1F4CF; Altura</span>
+              <span class="value">{{ (pokemon.height / 10) | round(1) }} m</span>
+            </div>
+            <div class="info-item">
+              <span class="label">&#x2696;&#xFE0F; Peso</span>
+              <span class="value">{{ (pokemon.weight / 10) | round(1) }} kg</span>
+            </div>
+            <div class="info-item">
+              <span class="label">&#x2B50; Exp. Base</span>
+              <span class="value">{{ pokemon.base_experience }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">&#x1F300; Habilidades</span>
+              <span class="value">{{ pokemon.abilities | join(', ') }}</span>
+            </div>
+          </div>
+
+          <div class="stats-section">
+            <h3>Estadísticas Base</h3>
+            {% for stat in pokemon.stats %}
+              <div class="stat-row">
+                <span class="stat-name">{{ stat.name.replace('-', ' ').title() }}</span>
+                <span class="stat-value">{{ stat.value }}</span>
+                <div class="stat-bar-bg">
+                  <div class="stat-bar {% if stat.value >= 100 %}high{% elif stat.value >= 60 %}mid{% else %}low{% endif %}"
+                       style="width: {{ [stat.value, 150] | min / 150 * 100 }}%"></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+        </div>
+      {% endif %}
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>Datos proporcionados por <a href="https://pokeapi.co" target="_blank">PokéAPI</a></p>
+  </footer>
+
+</body>
+</html>

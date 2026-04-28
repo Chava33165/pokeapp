@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a5f);
+  min-height: 100vh;
+  color: white;
+  text-align: center;
+}
+
+/* Header */
+header {
+  padding: 40px 20px 20px;
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+}
+
+.subtitle {
+  color: #a0a0c0;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* Search */
+main {
+  padding: 20px;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+input {
+  padding: 12px 20px;
+  width: 280px;
+  border-radius: 30px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+input::placeholder {
+  color: #a0a0c0;
+}
+
+input:focus {
+  border-color: #ff4757;
+}
+
+button {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: #ff4757;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #ff6b81;
+  transform: scale(1.05);
+}
+
+/* Card */
+.card {
+  background: white;
+  color: #333;
+  width: 360px;
+  margin: 0 auto;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 20px;
+}
+
+.pokedex-id {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.card-header h2 {
+  font-size: 1.8rem;
+  text-transform: capitalize;
+  margin-bottom: 10px;
+}
+
+.card img {
+  width: 180px;
+  display: block;
+  margin: 15px auto;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+}
+
+/* Info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #eee;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.info-item {
+  background: white;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 0.72rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: capitalize;
+}
+
+/* Stats */
+.stats-section {
+  padding: 16px 20px 20px;
+  text-align: left;
+}
+
+.stats-section h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.stat-name {
+  font-size: 0.75rem;
+  width: 110px;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-size: 0.8rem;
+  font-weight: bold;
+  width: 30px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.stat-bar-bg {
+  flex: 1;
+  background: #eee;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.stat-bar.high { background: #4caf50; }
+.stat-bar.mid  { background: #ff9800; }
+.stat-bar.low  { background: #f44336; }
+
+/* Types */
+.types {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.type {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.normal   { background: #a8a878; }
+.fire     { background: #f08030; }
+.water    { background: #6890f0; }
+.electric { background: #f8d030; color: #333; }
+.grass    { background: #78c850; }
+.ice      { background: #98d8d8; color: #333; }
+.fighting { background: #c03028; }
+.poison   { background: #a040a0; }
+.ground   { background: #e0c068; color: #333; }
+.flying   { background: #a890f0; }
+.psychic  { background: #f85888; }
+.bug      { background: #a8b820; }
+.rock     { background: #b8a038; }
+.ghost    { background: #705898; }
+.dragon   { background: #7038f8; }
+.dark     { background: #705848; }
+.steel    { background: #b8b8d0; color: #333; }
+.fairy    { background: #f0b6bc; color: #333; }
+
+/* Error */
+.error {
+  color: #ff6b6b;
+  font-weight: bold;
+  margin-top: 20px;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+  padding: 30px 20px;
+  color: #a0a0c0;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: #ff6b81;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
