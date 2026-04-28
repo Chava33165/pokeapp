@@ -8,6 +8,12 @@
 </head>
 <body>
 
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
   <header>
     <h1>&#x26A1; PokeApp</h1>
     <p class="subtitle">Busca cualquier Pokémon y conoce sus características</p>
@@ -15,7 +21,7 @@
 
   <main>
     <form method="POST">
-      <div class="search-box">
+      <div class="search-box glass">
         <input type="text" name="pokemon_name" placeholder="Ej. Pikachu, Charizard..." required>
         <button type="submit">Buscar</button>
       </div>
@@ -25,7 +31,7 @@
       {% if pokemon == 'no encontrado' %}
         <p class="error">&#x274C; Pokémon no encontrado. Verifica el nombre e intenta de nuevo.</p>
       {% else %}
-        <div class="card">
+        <div class="card glass">
 
           <div class="card-header">
             <span class="pokedex-id">#{{ '%03d' % pokemon.id }}</span>
@@ -37,22 +43,40 @@
             </div>
           </div>
 
-          <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+          <div class="sprite-container">
+            <img id="sprite-normal"
+                 src="{{ pokemon.image }}"
+                 alt="{{ pokemon.name }}"
+                 class="sprite active">
+            {% if pokemon.image_shiny %}
+            <img id="sprite-shiny"
+                 src="{{ pokemon.image_shiny }}"
+                 alt="{{ pokemon.name }} shiny"
+                 class="sprite">
+            {% endif %}
+
+            {% if pokemon.image_shiny %}
+            <div class="shiny-toggle">
+              <button type="button" id="btn-normal" class="toggle-btn active" onclick="showNormal()">Normal</button>
+              <button type="button" id="btn-shiny"  class="toggle-btn shiny-btn"  onclick="showShiny()">&#x2728; Shiny</button>
+            </div>
+            {% endif %}
+          </div>
 
           <div class="info-grid">
-            <div class="info-item">
+            <div class="info-item glass-dark">
               <span class="label">&#x1F4CF; Altura</span>
               <span class="value">{{ (pokemon.height / 10) | round(1) }} m</span>
             </div>
-            <div class="info-item">
+            <div class="info-item glass-dark">
               <span class="label">&#x2696;&#xFE0F; Peso</span>
               <span class="value">{{ (pokemon.weight / 10) | round(1) }} kg</span>
             </div>
-            <div class="info-item">
+            <div class="info-item glass-dark">
               <span class="label">&#x2B50; Exp. Base</span>
               <span class="value">{{ pokemon.base_experience }}</span>
             </div>
-            <div class="info-item">
+            <div class="info-item glass-dark">
               <span class="label">&#x1F300; Habilidades</span>
               <span class="value">{{ pokemon.abilities | join(', ') }}</span>
             </div>
@@ -80,6 +104,23 @@
   <footer>
     <p>Datos proporcionados por <a href="https://pokeapi.co" target="_blank">PokéAPI</a></p>
   </footer>
+
+  <script>
+    function showNormal() {
+      document.getElementById('sprite-normal').classList.add('active');
+      document.getElementById('sprite-shiny').classList.remove('active');
+      document.getElementById('btn-normal').classList.add('active');
+      document.getElementById('btn-shiny').classList.remove('active');
+      document.querySelector('.card').classList.remove('is-shiny');
+    }
+    function showShiny() {
+      document.getElementById('sprite-shiny').classList.add('active');
+      document.getElementById('sprite-normal').classList.remove('active');
+      document.getElementById('btn-shiny').classList.add('active');
+      document.getElementById('btn-normal').classList.remove('active');
+      document.querySelector('.card').classList.add('is-shiny');
+    }
+  </script>
 
 </body>
 </html>

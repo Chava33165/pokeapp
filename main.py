@@ -11,10 +11,11 @@ def index():
         busqueda = requests.get(f'https://pokeapi.co/api/v2/pokemon/{pokemonNombre}')
         if busqueda.ok:
             infoPokemon = busqueda.json()
+            artwork = infoPokemon['sprites']['other']['official-artwork']
             pokemon = {
                 'name': infoPokemon['name'],
-                'image': infoPokemon['sprites']['other']['official-artwork']['front_default']
-                         or infoPokemon['sprites']['front_default'],
+                'image': artwork['front_default'] or infoPokemon['sprites']['front_default'],
+                'image_shiny': artwork['front_shiny'] or infoPokemon['sprites']['front_shiny'],
                 'height': infoPokemon['height'],
                 'weight': infoPokemon['weight'],
                 'base_experience': infoPokemon['base_experience'],
